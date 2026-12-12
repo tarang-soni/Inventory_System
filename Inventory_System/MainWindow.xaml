@@ -1,0 +1,131 @@
+﻿<Window x:Class="Inventory_System.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inventory_System"
+        mc:Ignorable="d"
+        Title="Product Manager" Height="600" Width="1100">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="15" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <!-- =========================== LEFT PRODUCTS ========================= -->
+        <GroupBox Grid.Column="0" Header="Products" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width ="Auto"/>
+                    <ColumnDefinition Width ="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Product Code:"
+                       VerticalAlignment="Center" Margin="0,0,10,8" />
+                <TextBox   Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" 
+                           Text="{Binding NewCode, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Product Name:"
+                       VerticalAlignment="Center" Margin="0,0,10,8" />
+                <TextBox   Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" 
+                           Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Status:"
+                       VerticalAlignment="Center" Margin="0,0,10,8" />
+                <ComboBox  Grid.Row="2" Grid.Column="1"  Margin="0,0,0,8"
+                           ItemsSource="{Binding Statuses}"
+                           SelectedItem="{Binding NewStatus}"/>
+
+
+                <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,5,0,10">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Add" Width="70" Command="{Binding AddProductCommand}" />
+                        <Button Content="Update" Width="70" Margin="8,0,0,0" Command="{Binding UpdateProductCommand}" />
+                        <Button Content="Delete" Width="70" Margin="8,0,0,0" Command="{Binding DeleteProductCommand}" />
+                        <Button Content="New" Width="70" Margin="8,0,0,0" Command="{Binding ClearProductFormCommand}" />
+
+                    </StackPanel>
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Row="4" Grid.ColumnSpan ="2" Orientation="Horizontal">
+                    <TextBlock Text="Search:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox Width="200" Text="{Binding SearchText,UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBlock Text="Status:" VerticalAlignment="Center" Margin="20,0,8,0" />
+                    <ComboBox Width="100"
+              ItemsSource="{Binding FilterStatuses}"
+              SelectedItem="{Binding FilteredStatus}" />
+                </StackPanel>
+                <DataGrid Grid.Row="5" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns ="False"  Margin="0,15,0,0"
+                          ItemsSource="{Binding FilteredProducts}"
+                          SelectedItem="{Binding SelectedProduct}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Code" Binding="{Binding ProductCode}"/>
+                        <DataGridTextColumn Header="Name"       Binding="{Binding ProductName}" Width="*" />
+                        <DataGridTextColumn Header="Status"     Binding="{Binding Status}" />
+                        <DataGridTextColumn Header="Total Cost" Binding="{Binding TotalComponentCost, StringFormat=N2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+        <!-- =========================== RIGHT COMPONENTS ========================= -->
+        <GroupBox Grid.Column="2" Header="Components of Selected Product" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text ="Component Name:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,8"
+                         Text="{Binding NewComponentName, UpdateSourceTrigger=PropertyChanged}"/>
+                
+                <TextBlock Grid.Row="1" Text ="Quantity:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"
+                         Text="{Binding NewQuantity, UpdateSourceTrigger=PropertyChanged}"/>
+                
+                <TextBlock Grid.Row="2" Text ="Unit Cost:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,8"
+                         Text="{Binding NewUnitCost, UpdateSourceTrigger=PropertyChanged}"/>
+                <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,5,0,10">
+                    <StackPanel Orientation="Horizontal">
+                    <Button Content="Add" Width="70" Command="{Binding AddComponentCommand}" />
+                        <Button Content="Update" Width="70" Margin="8,0,0,0" Command="{Binding UpdateComponentCommand}" />
+                        <Button Content="Delete" Width="70" Margin="8,0,0,0" Command="{Binding DeleteComponentCommand}" />
+                        <Button Content="New" Width="70" Margin="8,0,0,0" Command="{Binding ClearComponentFormCommand}" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding ComponentErrorMessage}" Foreground="Red"
+                    Margin="0,5,0,0" TextWrapping="Wrap"  />
+                </StackPanel>
+                <DataGrid Grid.Row="4" Grid.ColumnSpan="2" IsReadOnly="True" AutoGenerateColumns="False"
+                        ItemsSource="{Binding SelectedProduct.Components}"
+                        SelectedItem="{Binding SelectedComponent}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Component" Binding="{Binding ComponentName}" Width="*" />
+                        <DataGridTextColumn Header="Qty"       Binding="{Binding Quantity}" />
+                        <DataGridTextColumn Header="Unit Cost" Binding="{Binding UnitCost, StringFormat=N2}" />
+                        <DataGridTextColumn Header="Total"     Binding="{Binding TotalCost, StringFormat=N2}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="5" Grid.ColumnSpan="2" FontSize="16" FontWeight="Bold"
+               HorizontalAlignment="Right" Margin="0,10,0,0"
+               Text="{Binding SelectedProduct.TotalComponentCost, StringFormat='Total component cost: {0:N2}'}" />
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
