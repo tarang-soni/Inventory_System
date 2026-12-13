@@ -10,7 +10,7 @@ namespace Inventory_System.Data
 {
     public class ProductRepository
     {
-        private const string ConnectionString = "Server=localhost;Database=ProductManagerDb;Integrated Security=True;TrustServerCertificate=True;";
+        private const string ConnectionString = "Server=localhost;Database=ProductManagerDb;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5;";
         public List<Product> GetAllProducts()
         {
             var products = new List<Product>();

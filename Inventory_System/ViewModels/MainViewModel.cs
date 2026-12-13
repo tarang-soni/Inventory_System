@@ -192,7 +192,7 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage = "Could not load products from the database: " + ex.Message;
+                ErrorMessage = "Could not load products from the database: " + GetDatabaseErrorMessage(ex);
             }
             ApplyFilter();
 
@@ -220,7 +220,7 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ComponentErrorMessage = "Could not save the component: " + ex.Message;
+                ComponentErrorMessage = "Could not save the component: " + GetDatabaseErrorMessage(ex);
             }
             SelectedProduct.Components.Add(component);
             ComponentErrorMessage = "";
@@ -249,7 +249,7 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ComponentErrorMessage = "Could not update the component: " + ex.Message;
+                ComponentErrorMessage = "Could not update the component: " + GetDatabaseErrorMessage(ex);
                 return;
             }
             SelectedComponent.ComponentName = updated.ComponentName;
@@ -272,7 +272,7 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ComponentErrorMessage = "Could not delete the component: " + ex.Message;
+                ComponentErrorMessage = "Could not delete the component: " + GetDatabaseErrorMessage(ex);
             }
             SelectedProduct.Components.Remove(SelectedComponent);
 
@@ -302,7 +302,7 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage = "Could not save the product: " + ex.Message;
+                ErrorMessage = "Could not save the product: " + GetDatabaseErrorMessage(ex);
                 return;
             }
 
@@ -335,7 +335,7 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage = "Could not update the product: " + ex.Message;
+                ErrorMessage = "Could not update the product: " + GetDatabaseErrorMessage(ex);
                 return;
             }
 
@@ -362,7 +362,7 @@ namespace Inventory_System.ViewModels
             }
             catch(Exception ex)
             {
-                ErrorMessage = "Could not delete the product: " + ex.Message;
+                ErrorMessage = "Could not delete the product: " + GetDatabaseErrorMessage(ex);
                 return;
             }
             Products.Remove(SelectedProduct);
@@ -460,6 +460,21 @@ namespace Inventory_System.ViewModels
             NewQuantity = "";
             NewUnitCost = "";
             ComponentErrorMessage = "";
+        }
+        private static string GetDatabaseErrorMessage(Exception ex)
+        {
+            if (ex is SqlException sqlEx)
+            {
+                if (sqlEx.Number == 2627 || sqlEx.Number == 2601)
+                    return "This product code already exists in the database.";
+
+                if (sqlEx.Number == 547)
+                    return "The change breaks a database rule. The product may have been deleted by someone else.";
+
+                return "Cannot reach the database. Check that SQL Server is running.";
+            }
+
+            return "Unexpected error: " + ex.Message;
         }
     }
 }
