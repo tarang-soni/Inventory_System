@@ -1,13 +1,16 @@
-﻿using Inventory_System.Helpers;
-using Inventory_System.Models;
-using System;
+﻿using Microsoft.Data.SqlClient;
 using System.Collections.ObjectModel;
-using System.Diagnostics.Eventing.Reader;
+using System;
+using Inventory_System.Data;
+using Inventory_System.Helpers;
+using Inventory_System.Models;
+using System.Runtime.InteropServices.Marshalling;
 
 namespace Inventory_System.ViewModels
 {
     public class MainViewModel : ObservableObject
     {
+        private readonly ProductRepository repository = new ProductRepository();
         public ObservableCollection<Product> Products {get; } = new ObservableCollection<Product>();
 
         public List<string> Statuses { get; } = new List<string> { "Active", "Inactive" };
@@ -172,19 +175,28 @@ namespace Inventory_System.ViewModels
                 SelectedComponent = null;
                 ClearComponentForm();
             });
-            var bp = new Product { ProductId = 1, ProductCode = "P001", ProductName = "BP Monitor", Status = "Active" };
-            bp.Components.Add(new ProductComponent { ComponentId = 1, ProductId = 1, ComponentName = "Pressure Sensor", Quantity = 1, UnitCost = 850m });
-            bp.Components.Add(new ProductComponent { ComponentId = 2, ProductId = 1, ComponentName = "Cuff", Quantity = 1, UnitCost = 400m });
-            bp.Components.Add(new ProductComponent { ComponentId = 3, ProductId = 1, ComponentName = "LCD Display", Quantity = 1, UnitCost = 300m });
-            Products.Add(bp);
 
-            var thermo = new Product { ProductId = 2, ProductCode = "P002", ProductName = "Thermometer", Status = "Inactive" };
-            thermo.Components.Add(new ProductComponent { ComponentId = 4, ProductId = 2, ComponentName = "Temperature Probe", Quantity = 1, UnitCost = 120m });
-            thermo.Components.Add(new ProductComponent { ComponentId = 5, ProductId = 2, ComponentName = "Battery", Quantity = 2, UnitCost = 25m });
-            Products.Add(thermo);
-            ApplyFilter();
+            LoadProducts();
         }
+        private void LoadProducts()
+        {
+            try
+            {
+                List<Product> products = repository.GetAllProducts();
+                Products.Clear();
+                foreach (var product in products)
+                {
+                    Products.Add(product);
+                }
+                ErrorMessage = "";
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = "Could not load products from the database: " + ex.Message;
+            }
+            ApplyFilter();
 
+        }
         private void AddComponent()
         {
             if (SelectedProduct == null) return;
@@ -194,16 +206,24 @@ namespace Inventory_System.ViewModels
                 ComponentErrorMessage = error;
                 return;
             }
-            int newId = Products.SelectMany(p => p.Components).Select(p => p.ComponentId).DefaultIfEmpty(0).Max() + 1;
 
-            SelectedProduct.Components.Add(new ProductComponent
+            var component = new ProductComponent
             {
-                ComponentId = newId,
                 ComponentName = NewComponentName.Trim(),
                 ProductId = SelectedProduct.ProductId,
                 Quantity = quantity,
                 UnitCost = unitCost
-            });
+            };
+            try
+            {
+                component.ComponentId = repository.AddComponent(component);
+            }
+            catch (Exception ex)
+            {
+                ComponentErrorMessage = "Could not save the component: " + ex.Message;
+            }
+            SelectedProduct.Components.Add(component);
+            ComponentErrorMessage = "";
             ClearComponentForm();
         }
         private void UpdateComponent()
@@ -215,10 +235,26 @@ namespace Inventory_System.ViewModels
                 ComponentErrorMessage = error;
                 return;
             }
-            
-            SelectedComponent.ComponentName = NewComponentName.Trim();
-            SelectedComponent.Quantity = quantity;
-            SelectedComponent.UnitCost = unitCost;
+            var updated = new ProductComponent
+            {
+                ComponentId = SelectedComponent.ComponentId,
+                ProductId = SelectedComponent.ProductId,
+                ComponentName = NewComponentName.Trim(),
+                Quantity = quantity,
+                UnitCost = unitCost
+            };
+            try
+            {
+                repository.UpdateComponent(updated);
+            }
+            catch (Exception ex)
+            {
+                ComponentErrorMessage = "Could not update the component: " + ex.Message;
+                return;
+            }
+            SelectedComponent.ComponentName = updated.ComponentName;
+            SelectedComponent.Quantity = updated.Quantity;
+            SelectedComponent.UnitCost = updated.UnitCost;
             ComponentErrorMessage = "";
         }
         private void DeleteComponent()
@@ -229,8 +265,15 @@ namespace Inventory_System.ViewModels
             if(ConfirmAction!=null && !ConfirmAction(message))
             {
                 return;
-            } 
-
+            }
+            try
+            {
+                repository.DeleteComponent(SelectedComponent);
+            }
+            catch (Exception ex)
+            {
+                ComponentErrorMessage = "Could not delete the component: " + ex.Message;
+            }
             SelectedProduct.Components.Remove(SelectedComponent);
 
             SelectedComponent = null;
@@ -246,16 +289,24 @@ namespace Inventory_System.ViewModels
                 ErrorMessage = error;
                 return;
             }
-            int newId = Products.Count == 0 ? 1 : Products.Max(p => p.ProductId) + 1;
 
-            Products.Add(new Product
+            var product = new Product
             {
-                ProductId = newId,
                 ProductCode = NewCode.Trim(),
                 ProductName = NewName.Trim(),
                 Status = NewStatus
-            });
-            
+            };
+            try
+            {
+                product.ProductId = repository.AddProduct(product);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = "Could not save the product: " + ex.Message;
+                return;
+            }
+
+            Products.Add(product);
             ApplyFilter();
             ClearProductForm();
         }
@@ -271,9 +322,26 @@ namespace Inventory_System.ViewModels
                 ErrorMessage = error;
                 return;
             }
-            SelectedProduct.ProductCode = NewCode.Trim();
-            SelectedProduct.ProductName = NewName.Trim();
-            SelectedProduct.Status = NewStatus;
+            var updated = new Product
+            {
+                ProductId = SelectedProduct.ProductId,
+                ProductCode = NewCode.Trim(),
+                ProductName = NewName.Trim(),
+                Status = NewStatus
+            };
+            try
+            {
+                repository.UpdateProduct(updated);
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = "Could not update the product: " + ex.Message;
+                return;
+            }
+
+            SelectedProduct.ProductCode = updated.ProductCode;
+            SelectedProduct.ProductName = updated.ProductName;
+            SelectedProduct.Status = updated.Status;
             ErrorMessage = "";
             ApplyFilter();
         }
@@ -286,6 +354,15 @@ namespace Inventory_System.ViewModels
             string message = $"Delete product '{SelectedProduct.ProductCode}' and all its components?";
             if (ConfirmAction != null && !ConfirmAction(message))
             {
+                return;
+            }
+            try
+            {
+                repository.DeleteProduct(SelectedProduct);
+            }
+            catch(Exception ex)
+            {
+                ErrorMessage = "Could not delete the product: " + ex.Message;
                 return;
             }
             Products.Remove(SelectedProduct);
@@ -304,7 +381,7 @@ namespace Inventory_System.ViewModels
             }
             if(FilteredStatus!="All")
             {
-                query = query.Where(p => p.Status == FilteredStatus);
+                query = query.Where(p => p.Status.Equals(FilteredStatus,StringComparison.OrdinalIgnoreCase));
             }
             query = query.OrderBy(p => p.ProductCode);
 
