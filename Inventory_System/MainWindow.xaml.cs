@@ -19,6 +19,12 @@ namespace Inventory_System
                 return MessageBox.Show(message, "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             };
             DataContext = viewModel;
+            viewModel.ProductsRefreshed += ViewModel_ProductsRefreshed;
+        }
+
+        private void ViewModel_ProductsRefreshed(object? sender, ProductsRefreshedEventArgs e)
+        {
+            Title = $"Product Manager - {e.ProductCount} products, refreshed at {e.RefreshedAt:HH:mm:ss}";
         }
     }
 }

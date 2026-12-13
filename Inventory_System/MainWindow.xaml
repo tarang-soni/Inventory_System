@@ -51,6 +51,7 @@
                         <Button Content="Update" Width="70" Margin="8,0,0,0" Command="{Binding UpdateProductCommand}" />
                         <Button Content="Delete" Width="70" Margin="8,0,0,0" Command="{Binding DeleteProductCommand}" />
                         <Button Content="New" Width="70" Margin="8,0,0,0" Command="{Binding ClearProductFormCommand}" />
+                        <Button Content="Refresh" Width="70" Margin="8,0,0,0" Command="{Binding RefreshCommand}" />
 
                     </StackPanel>
                     <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap" />

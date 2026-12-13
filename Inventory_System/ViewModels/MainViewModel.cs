@@ -4,12 +4,13 @@ using System;
 using Inventory_System.Data;
 using Inventory_System.Helpers;
 using Inventory_System.Models;
-using System.Runtime.InteropServices.Marshalling;
+using System.Windows.Threading;
 
 namespace Inventory_System.ViewModels
 {
     public class MainViewModel : ObservableObject
     {
+        private readonly DispatcherTimer refreshTimer = new DispatcherTimer();
         private readonly ProductRepository repository = new ProductRepository();
         public ObservableCollection<Product> Products {get; } = new ObservableCollection<Product>();
 
@@ -92,8 +93,11 @@ namespace Inventory_System.ViewModels
         public RelayCommand UpdateProductCommand { get; }
         public RelayCommand DeleteProductCommand { get; }
         public RelayCommand ClearProductFormCommand { get; }
+        public RelayCommand RefreshCommand { get; }
 
         public Func<string, bool>? ConfirmAction { get; set; }
+
+        public event EventHandler<ProductsRefreshedEventArgs>? ProductsRefreshed;
 
         private string errorMessage = "";
         public string ErrorMessage
@@ -175,8 +179,43 @@ namespace Inventory_System.ViewModels
                 SelectedComponent = null;
                 ClearComponentForm();
             });
+            RefreshCommand = new RelayCommand(RefreshProducts);
+            LoadProducts();
+
+            refreshTimer.Interval = TimeSpan.FromMinutes(2);
+            refreshTimer.Tick += RefreshTimer_Tick;
+            refreshTimer.Start();
+        }
+
+        private void RefreshTimer_Tick(object? sender, EventArgs e)
+        {
+            if (HasUnsavedEdits()) return;
+            RefreshProducts();
+        }
+
+        private void RefreshProducts()
+        {
+            int? selectedProductId = SelectedProduct?.ProductId;
+            int? selectedComponentId = SelectedComponent?.ComponentId;
 
             LoadProducts();
+            if (selectedProductId != null)
+            {
+                SelectedProduct = FilteredProducts.FirstOrDefault(x => x.ProductId == selectedProductId);
+            }
+            if (selectedComponentId != null && SelectedProduct!=null)
+            {
+                SelectedComponent = SelectedProduct.Components.FirstOrDefault(c=>c.ComponentId == selectedComponentId);
+            }
+        }
+        private bool HasUnsavedEdits()
+        {
+            bool productFormChanged = SelectedProduct == null? NewCode!="" || NewName!="" 
+                : NewCode!=SelectedProduct.ProductCode || NewName !=SelectedProduct.ProductName || NewStatus !=SelectedProduct.Status;
+            bool componentFormChanged = SelectedComponent == null? NewComponentName !="" || NewQuantity!=""||NewUnitCost!="" 
+                : NewComponentName !=SelectedComponent.ComponentName || NewQuantity != SelectedComponent.Quantity.ToString() || NewUnitCost !=SelectedComponent.UnitCost.ToString();
+
+            return productFormChanged || componentFormChanged;
         }
         private void LoadProducts()
         {
@@ -189,6 +228,7 @@ namespace Inventory_System.ViewModels
                     Products.Add(product);
                 }
                 ErrorMessage = "";
+                ProductsRefreshed?.Invoke(this, new ProductsRefreshedEventArgs(Products.Count, DateTime.Now));
             }
             catch (Exception ex)
             {
