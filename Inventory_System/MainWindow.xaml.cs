@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Inventory_System.Helpers;
 using Inventory_System.ViewModels;
 
 namespace Inventory_System
@@ -16,15 +17,20 @@ namespace Inventory_System
             InitializeComponent();
             viewModel.ConfirmAction = (message) =>
             {
-                return MessageBox.Show(message, "Confirm", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
+                return MessageBox.Show(message, LocalizedStrings.Instance["ConfirmTitle"], MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
             };
             DataContext = viewModel;
             viewModel.ProductsRefreshed += ViewModel_ProductsRefreshed;
+            viewModel.ProductsRefreshed += (sender, e) =>
+            {
+                Logger.Info($"Loaded {e.ProductCount} products from the database");
+
+            };
         }
 
         private void ViewModel_ProductsRefreshed(object? sender, ProductsRefreshedEventArgs e)
         {
-            Title = $"Product Manager - {e.ProductCount} products, refreshed at {e.RefreshedAt:HH:mm:ss}";
+            Title = string.Format(LocalizedStrings.Instance["TitleWithRefresh"], e.ProductCount, e.RefreshedAt);
         }
     }
 }

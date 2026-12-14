@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>उत्पाद प्रबंधक</value>
+  </data>
+  <data name="TitleWithRefresh" xml:space="preserve">
+    <value>उत्पाद प्रबंधक - {0} उत्पाद, {1:HH:mm:ss} पर रीफ़्रेश किया गया</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>भाषा:</value>
+  </data>
+  <data name="ProductsHeader" xml:space="preserve">
+    <value>उत्पाद</value>
+  </data>
+  <data name="ProductCodeLabel" xml:space="preserve">
+    <value>उत्पाद कोड:</value>
+  </data>
+  <data name="ProductNameLabel" xml:space="preserve">
+    <value>उत्पाद का नाम:</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>स्थिति:</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>खोजें:</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>जोड़ें</value>
+  </data>
+  <data name="UpdateButton" xml:space="preserve">
+    <value>बदलें</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>हटाएँ</value>
+  </data>
+  <data name="NewButton" xml:space="preserve">
+    <value>नया</value>
+  </data>
+  <data name="RefreshButton" xml:space="preserve">
+    <value>ताज़ा करें</value>
+  </data>
+  <data name="CodeColumn" xml:space="preserve">
+    <value>कोड</value>
+  </data>
+  <data name="NameColumn" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="StatusColumn" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="TotalCostColumn" xml:space="preserve">
+    <value>कुल लागत</value>
+  </data>
+  <data name="ComponentsHeader" xml:space="preserve">
+    <value>चयनित उत्पाद के घटक</value>
+  </data>
+  <data name="ComponentNameLabel" xml:space="preserve">
+    <value>घटक का नाम:</value>
+  </data>
+  <data name="QuantityLabel" xml:space="preserve">
+    <value>मात्रा:</value>
+  </data>
+  <data name="UnitCostLabel" xml:space="preserve">
+    <value>इकाई लागत:</value>
+  </data>
+  <data name="ComponentColumn" xml:space="preserve">
+    <value>घटक</value>
+  </data>
+  <data name="QtyColumn" xml:space="preserve">
+    <value>मात्रा</value>
+  </data>
+  <data name="UnitCostColumn" xml:space="preserve">
+    <value>इकाई लागत</value>
+  </data>
+  <data name="TotalColumn" xml:space="preserve">
+    <value>कुल</value>
+  </data>
+  <data name="TotalComponentCostLabel" xml:space="preserve">
+    <value>घटकों की कुल लागत:</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>पुष्टि करें</value>
+  </data>
+  <data name="ConfirmDeleteProduct" xml:space="preserve">
+    <value>उत्पाद '{0}' और उसके सभी घटक हटाएँ?</value>
+  </data>
+  <data name="ConfirmDeleteComponent" xml:space="preserve">
+    <value>घटक '{0}' हटाएँ?</value>
+  </data>
+  <data name="ProductCodeRequired" xml:space="preserve">
+    <value>उत्पाद कोड आवश्यक है</value>
+  </data>
+  <data name="ProductNameRequired" xml:space="preserve">
+    <value>उत्पाद का नाम आवश्यक है</value>
+  </data>
+  <data name="ProductCodeExists" xml:space="preserve">
+    <value>उत्पाद कोड '{0}' पहले से मौजूद है।</value>
+  </data>
+  <data name="ComponentNameRequired" xml:space="preserve">
+    <value>घटक का नाम आवश्यक है</value>
+  </data>
+  <data name="QuantityInvalid" xml:space="preserve">
+    <value>मात्रा 0 से बड़ी पूर्ण संख्या होनी चाहिए।</value>
+  </data>
+  <data name="UnitCostInvalid" xml:space="preserve">
+    <value>इकाई लागत एक मान्य संख्या (0 या अधिक) होनी चाहिए।</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>डेटाबेस से उत्पाद लोड नहीं हो सके:</value>
+  </data>
+  <data name="SaveProductFailed" xml:space="preserve">
+    <value>उत्पाद सहेजा नहीं जा सका:</value>
+  </data>
+  <data name="UpdateProductFailed" xml:space="preserve">
+    <value>उत्पाद अपडेट नहीं हो सका:</value>
+  </data>
+  <data name="DeleteProductFailed" xml:space="preserve">
+    <value>उत्पाद हटाया नहीं जा सका:</value>
+  </data>
+  <data name="SaveComponentFailed" xml:space="preserve">
+    <value>घटक सहेजा नहीं जा सका:</value>
+  </data>
+  <data name="UpdateComponentFailed" xml:space="preserve">
+    <value>घटक अपडेट नहीं हो सका:</value>
+  </data>
+  <data name="DeleteComponentFailed" xml:space="preserve">
+    <value>घटक हटाया नहीं जा सका:</value>
+  </data>
+  <data name="DbDuplicateCode" xml:space="preserve">
+    <value>यह उत्पाद कोड डेटाबेस में पहले से मौजूद है।</value>
+  </data>
+  <data name="DbRuleBroken" xml:space="preserve">
+    <value>यह बदलाव डेटाबेस के नियम का उल्लंघन करता है। हो सकता है उत्पाद किसी और ने हटा दिया हो।</value>
+  </data>
+  <data name="DbUnreachable" xml:space="preserve">
+    <value>डेटाबेस से कनेक्ट नहीं हो सका। जाँचें कि SQL Server चल रहा है।</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>अनपेक्षित त्रुटि:</value>
+  </data>
+</root>

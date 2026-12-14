@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Product Manager</value>
+  </data>
+  <data name="TitleWithRefresh" xml:space="preserve">
+    <value>Product Manager - {0} products, refreshed at {1:HH:mm:ss}</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language:</value>
+  </data>
+  <data name="ProductsHeader" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="ProductCodeLabel" xml:space="preserve">
+    <value>Product Code:</value>
+  </data>
+  <data name="ProductNameLabel" xml:space="preserve">
+    <value>Product Name:</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Status:</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Search:</value>
+  </data>
+  <data name="AddButton" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="UpdateButton" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="DeleteButton" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="NewButton" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="RefreshButton" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="CodeColumn" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="NameColumn" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="StatusColumn" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="TotalCostColumn" xml:space="preserve">
+    <value>Total Cost</value>
+  </data>
+  <data name="ComponentsHeader" xml:space="preserve">
+    <value>Components of Selected Product</value>
+  </data>
+  <data name="ComponentNameLabel" xml:space="preserve">
+    <value>Component Name:</value>
+  </data>
+  <data name="QuantityLabel" xml:space="preserve">
+    <value>Quantity:</value>
+  </data>
+  <data name="UnitCostLabel" xml:space="preserve">
+    <value>Unit Cost:</value>
+  </data>
+  <data name="ComponentColumn" xml:space="preserve">
+    <value>Component</value>
+  </data>
+  <data name="QtyColumn" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="UnitCostColumn" xml:space="preserve">
+    <value>Unit Cost</value>
+  </data>
+  <data name="TotalColumn" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="TotalComponentCostLabel" xml:space="preserve">
+    <value>Total component cost:</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="ConfirmDeleteProduct" xml:space="preserve">
+    <value>Delete product '{0}' and all its components?</value>
+  </data>
+  <data name="ConfirmDeleteComponent" xml:space="preserve">
+    <value>Delete component '{0}'?</value>
+  </data>
+  <data name="ProductCodeRequired" xml:space="preserve">
+    <value>Product Code is required</value>
+  </data>
+  <data name="ProductNameRequired" xml:space="preserve">
+    <value>Product Name is required</value>
+  </data>
+  <data name="ProductCodeExists" xml:space="preserve">
+    <value>Product Code '{0}' already exists.</value>
+  </data>
+  <data name="ComponentNameRequired" xml:space="preserve">
+    <value>Component Name is required</value>
+  </data>
+  <data name="QuantityInvalid" xml:space="preserve">
+    <value>Quantity must be a whole number greater than 0.</value>
+  </data>
+  <data name="UnitCostInvalid" xml:space="preserve">
+    <value>Unit Cost must be a valid number (0 or more).</value>
+  </data>
+  <data name="LoadFailed" xml:space="preserve">
+    <value>Could not load products from the database:</value>
+  </data>
+  <data name="SaveProductFailed" xml:space="preserve">
+    <value>Could not save the product:</value>
+  </data>
+  <data name="UpdateProductFailed" xml:space="preserve">
+    <value>Could not update the product:</value>
+  </data>
+  <data name="DeleteProductFailed" xml:space="preserve">
+    <value>Could not delete the product:</value>
+  </data>
+  <data name="SaveComponentFailed" xml:space="preserve">
+    <value>Could not save the component:</value>
+  </data>
+  <data name="UpdateComponentFailed" xml:space="preserve">
+    <value>Could not update the component:</value>
+  </data>
+  <data name="DeleteComponentFailed" xml:space="preserve">
+    <value>Could not delete the component:</value>
+  </data>
+  <data name="DbDuplicateCode" xml:space="preserve">
+    <value>This product code already exists in the database.</value>
+  </data>
+  <data name="DbRuleBroken" xml:space="preserve">
+    <value>The change breaks a database rule. The product may have been deleted by someone else.</value>
+  </data>
+  <data name="DbUnreachable" xml:space="preserve">
+    <value>Cannot reach the database. Check that SQL Server is running.</value>
+  </data>
+  <data name="UnexpectedError" xml:space="preserve">
+    <value>Unexpected error:</value>
+  </data>
+</root>

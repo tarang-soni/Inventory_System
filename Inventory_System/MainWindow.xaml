@@ -4,16 +4,29 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Inventory_System"
+        xmlns:h="clr-namespace:Inventory_System.Helpers"
         mc:Ignorable="d"
-        Title="Product Manager" Height="600" Width="1100">
+        Title="{Binding [WindowTitle], Source={x:Static h:LocalizedStrings.Instance}}" Height="600" Width="1100">
     <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="15" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Orientation="Horizontal"
+            HorizontalAlignment="Right" Margin="0,0,0,10">
+            <TextBlock VerticalAlignment="Center" Margin="0,0,8,0"
+               Text="{Binding [LanguageLabel], Source={x:Static h:LocalizedStrings.Instance}}" />
+            <ComboBox Width="100" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" />
+        </StackPanel>
         <!-- =========================== LEFT PRODUCTS ========================= -->
-        <GroupBox Grid.Column="0" Header="Products" Padding="10">
+        <GroupBox Grid.Row="1"  Grid.Column="0" Header="{Binding [ProductsHeader], Source={x:Static h:LocalizedStrings.Instance}}" Padding="10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width ="Auto"/>
@@ -28,17 +41,17 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Product Code:"
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding [ProductCodeLabel], Source={x:Static h:LocalizedStrings.Instance}}"
                        VerticalAlignment="Center" Margin="0,0,10,8" />
                 <TextBox   Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" 
                            Text="{Binding NewCode, UpdateSourceTrigger=PropertyChanged}"/>
 
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="Product Name:"
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding [ProductNameLabel], Source={x:Static h:LocalizedStrings.Instance}}"
                        VerticalAlignment="Center" Margin="0,0,10,8" />
                 <TextBox   Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" 
                            Text="{Binding NewName, UpdateSourceTrigger=PropertyChanged}"/>
 
-                <TextBlock Grid.Row="2" Grid.Column="0" Text="Status:"
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding [StatusLabel], Source={x:Static h:LocalizedStrings.Instance}}"
                        VerticalAlignment="Center" Margin="0,0,10,8" />
                 <ComboBox  Grid.Row="2" Grid.Column="1"  Margin="0,0,0,8"
                            ItemsSource="{Binding Statuses}"
@@ -47,19 +60,19 @@
 
                 <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,5,0,10">
                     <StackPanel Orientation="Horizontal">
-                        <Button Content="Add" Width="70" Command="{Binding AddProductCommand}" />
-                        <Button Content="Update" Width="70" Margin="8,0,0,0" Command="{Binding UpdateProductCommand}" />
-                        <Button Content="Delete" Width="70" Margin="8,0,0,0" Command="{Binding DeleteProductCommand}" />
-                        <Button Content="New" Width="70" Margin="8,0,0,0" Command="{Binding ClearProductFormCommand}" />
-                        <Button Content="Refresh" Width="70" Margin="8,0,0,0" Command="{Binding RefreshCommand}" />
+                        <Button Content="{Binding [AddButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Command="{Binding AddProductCommand}" />
+                        <Button Content="{Binding [UpdateButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Margin="8,0,0,0" Command="{Binding UpdateProductCommand}" />
+                        <Button Content="{Binding [DeleteButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Margin="8,0,0,0" Command="{Binding DeleteProductCommand}" />
+                        <Button Content="{Binding [NewButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Margin="8,0,0,0" Command="{Binding ClearProductFormCommand}" />
+                        <Button Content="{Binding [RefreshButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Margin="8,0,0,0" Command="{Binding RefreshCommand}" />
 
                     </StackPanel>
                     <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap" />
                 </StackPanel>
                 <StackPanel Grid.Row="4" Grid.ColumnSpan ="2" Orientation="Horizontal">
-                    <TextBlock Text="Search:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding [SearchLabel], Source={x:Static h:LocalizedStrings.Instance}}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                     <TextBox Width="200" Text="{Binding SearchText,UpdateSourceTrigger=PropertyChanged}"/>
-                    <TextBlock Text="Status:" VerticalAlignment="Center" Margin="20,0,8,0" />
+                    <TextBlock Text="{Binding [StatusLabel], Source={x:Static h:LocalizedStrings.Instance}}" VerticalAlignment="Center" Margin="20,0,8,0" />
                     <ComboBox Width="100"
               ItemsSource="{Binding FilterStatuses}"
               SelectedItem="{Binding FilteredStatus}" />
@@ -68,16 +81,16 @@
                           ItemsSource="{Binding FilteredProducts}"
                           SelectedItem="{Binding SelectedProduct}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Code" Binding="{Binding ProductCode}"/>
-                        <DataGridTextColumn Header="Name"       Binding="{Binding ProductName}" Width="*" />
-                        <DataGridTextColumn Header="Status"     Binding="{Binding Status}" />
-                        <DataGridTextColumn Header="Total Cost" Binding="{Binding TotalComponentCost, StringFormat=N2}" />
+                        <DataGridTextColumn Header="{Binding [CodeColumn], Source={x:Static h:LocalizedStrings.Instance}}" Binding="{Binding ProductCode}"/>
+                        <DataGridTextColumn Header="{Binding [NameColumn], Source={x:Static h:LocalizedStrings.Instance}}"       Binding="{Binding ProductName}" Width="*" />
+                        <DataGridTextColumn Header="{Binding [StatusColumn], Source={x:Static h:LocalizedStrings.Instance}}"     Binding="{Binding Status}" />
+                        <DataGridTextColumn Header="{Binding [TotalCostColumn], Source={x:Static h:LocalizedStrings.Instance}}" Binding="{Binding TotalComponentCost, StringFormat=N2}" />
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
         </GroupBox>
         <!-- =========================== RIGHT COMPONENTS ========================= -->
-        <GroupBox Grid.Column="2" Header="Components of Selected Product" Padding="10">
+        <GroupBox  Grid.Row="1" Grid.Column="2" Header="{Binding [ComponentsHeader], Source={x:Static h:LocalizedStrings.Instance}}" Padding="10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -92,23 +105,23 @@
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <TextBlock Grid.Row="0" Text ="Component Name:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+                <TextBlock Grid.Row="0" Text="{Binding [ComponentNameLabel], Source={x:Static h:LocalizedStrings.Instance}}" VerticalAlignment="Center" Margin="0,0,10,8"/>
                 <TextBox Grid.Row="0" Grid.Column="1" Margin="0,0,0,8"
                          Text="{Binding NewComponentName, UpdateSourceTrigger=PropertyChanged}"/>
                 
-                <TextBlock Grid.Row="1" Text ="Quantity:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+                <TextBlock Grid.Row="1" Text="{Binding [QuantityLabel], Source={x:Static h:LocalizedStrings.Instance}}" VerticalAlignment="Center" Margin="0,0,10,8"/>
                 <TextBox Grid.Row="1" Grid.Column="1" Margin="0,0,0,8"
                          Text="{Binding NewQuantity, UpdateSourceTrigger=PropertyChanged}"/>
                 
-                <TextBlock Grid.Row="2" Text ="Unit Cost:" VerticalAlignment="Center" Margin="0,0,10,8"/>
+                <TextBlock Grid.Row="2" Text="{Binding [UnitCostLabel], Source={x:Static h:LocalizedStrings.Instance}}" VerticalAlignment="Center" Margin="0,0,10,8"/>
                 <TextBox Grid.Row="2" Grid.Column="1" Margin="0,0,0,8"
                          Text="{Binding NewUnitCost, UpdateSourceTrigger=PropertyChanged}"/>
                 <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,5,0,10">
                     <StackPanel Orientation="Horizontal">
-                    <Button Content="Add" Width="70" Command="{Binding AddComponentCommand}" />
-                        <Button Content="Update" Width="70" Margin="8,0,0,0" Command="{Binding UpdateComponentCommand}" />
-                        <Button Content="Delete" Width="70" Margin="8,0,0,0" Command="{Binding DeleteComponentCommand}" />
-                        <Button Content="New" Width="70" Margin="8,0,0,0" Command="{Binding ClearComponentFormCommand}" />
+                    <Button Content="{Binding [AddButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Command="{Binding AddComponentCommand}" />
+                        <Button Content="{Binding [UpdateButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Margin="8,0,0,0" Command="{Binding UpdateComponentCommand}" />
+                        <Button Content="{Binding [DeleteButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Margin="8,0,0,0" Command="{Binding DeleteComponentCommand}" />
+                        <Button Content="{Binding [NewButton], Source={x:Static h:LocalizedStrings.Instance}}" MinWidth="70" Margin="8,0,0,0" Command="{Binding ClearComponentFormCommand}" />
                     </StackPanel>
                     <TextBlock Text="{Binding ComponentErrorMessage}" Foreground="Red"
                     Margin="0,5,0,0" TextWrapping="Wrap"  />
@@ -117,15 +130,19 @@
                         ItemsSource="{Binding SelectedProduct.Components}"
                         SelectedItem="{Binding SelectedComponent}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Component" Binding="{Binding ComponentName}" Width="*" />
-                        <DataGridTextColumn Header="Qty"       Binding="{Binding Quantity}" />
-                        <DataGridTextColumn Header="Unit Cost" Binding="{Binding UnitCost, StringFormat=N2}" />
-                        <DataGridTextColumn Header="Total"     Binding="{Binding TotalCost, StringFormat=N2}" />
+                        <DataGridTextColumn Header="{Binding [ComponentColumn], Source={x:Static h:LocalizedStrings.Instance}}" Binding="{Binding ComponentName}" Width="*" />
+                        <DataGridTextColumn Header="{Binding [QtyColumn], Source={x:Static h:LocalizedStrings.Instance}}"       Binding="{Binding Quantity}" />
+                        <DataGridTextColumn Header="{Binding [UnitCostColumn], Source={x:Static h:LocalizedStrings.Instance}}" Binding="{Binding UnitCost, StringFormat=N2}" />
+                        <DataGridTextColumn Header="{Binding [TotalColumn], Source={x:Static h:LocalizedStrings.Instance}}"     Binding="{Binding TotalCost, StringFormat=N2}" />
                     </DataGrid.Columns>
                 </DataGrid>
-                <TextBlock Grid.Row="5" Grid.ColumnSpan="2" FontSize="16" FontWeight="Bold"
-               HorizontalAlignment="Right" Margin="0,10,0,0"
-               Text="{Binding SelectedProduct.TotalComponentCost, StringFormat='Total component cost: {0:N2}'}" />
+                <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal"
+                            HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <TextBlock FontSize="16" FontWeight="Bold" Margin="0,0,6,0"
+                               Text="{Binding [TotalComponentCostLabel], Source={x:Static h:LocalizedStrings.Instance}}" />
+                    <TextBlock FontSize="16" FontWeight="Bold"
+                               Text="{Binding SelectedProduct.TotalComponentCost, StringFormat=N2}" />
+                </StackPanel>
             </Grid>
         </GroupBox>
     </Grid>

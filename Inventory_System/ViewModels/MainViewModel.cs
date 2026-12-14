@@ -157,7 +157,25 @@ namespace Inventory_System.ViewModels
         public RelayCommand DeleteComponentCommand { get; }
         public RelayCommand ClearComponentFormCommand { get; }
 
+        public List<string> Languages { get; } = new List<string> { "English", "हिन्दी" };
 
+        private string selectedLanguage = "English";
+        public string SelectedLanguage
+        {
+            get=>selectedLanguage;
+            set
+            {
+                if(SetProperty(ref selectedLanguage, value))
+                {
+                    string cultureCode = value switch
+                    {
+                        "हिन्दी" => "hi",
+                        _ => "en"
+                    };
+                    LocalizedStrings.Instance.SetLanguage(cultureCode);
+                }
+            }
+        }
 
         //sample data
         public MainViewModel()
@@ -232,7 +250,8 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage = "Could not load products from the database: " + GetDatabaseErrorMessage(ex);
+                Logger.Error("Failed to load products",ex) ;
+                ErrorMessage = Localize("LoadFailed") + " " + GetDatabaseErrorMessage(ex);
             }
             ApplyFilter();
 
@@ -260,9 +279,11 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ComponentErrorMessage = "Could not save the component: " + GetDatabaseErrorMessage(ex);
+                Logger.Error("Failed to add component to product " + component.ProductId, ex);
+                ComponentErrorMessage = Localize("SaveComponentFailed") + " " + GetDatabaseErrorMessage(ex);
             }
             SelectedProduct.Components.Add(component);
+            Logger.Info($"Added component {component.ComponentName} (id {component.ComponentId}) to product {component.ProductId}");
             ComponentErrorMessage = "";
             ClearComponentForm();
         }
@@ -289,19 +310,21 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ComponentErrorMessage = "Could not update the component: " + GetDatabaseErrorMessage(ex);
+                Logger.Error("Failed to update component " + updated.ComponentId,ex);
+                ComponentErrorMessage = Localize("UpdateComponentFailed") + " " + GetDatabaseErrorMessage(ex);
                 return;
             }
             SelectedComponent.ComponentName = updated.ComponentName;
             SelectedComponent.Quantity = updated.Quantity;
             SelectedComponent.UnitCost = updated.UnitCost;
+            Logger.Info($"Updated component {updated.ComponentId}");
             ComponentErrorMessage = "";
         }
         private void DeleteComponent()
         {
             if (SelectedProduct==null||SelectedComponent == null) return;
 
-            string message = $"Delete component '{SelectedComponent.ComponentName}'?";
+            string message = string.Format(Localize("ConfirmDeleteComponent"), SelectedComponent.ComponentName);
             if(ConfirmAction!=null && !ConfirmAction(message))
             {
                 return;
@@ -312,8 +335,10 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ComponentErrorMessage = "Could not delete the component: " + GetDatabaseErrorMessage(ex);
+                Logger.Error("Failed to delete component " + SelectedComponent.ComponentId, ex);
+                ComponentErrorMessage = Localize("DeleteComponentFailed") + " " + GetDatabaseErrorMessage(ex);
             }
+            Logger.Info($"Deleted component {SelectedComponent.ComponentId}");
             SelectedProduct.Components.Remove(SelectedComponent);
 
             SelectedComponent = null;
@@ -342,11 +367,13 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage = "Could not save the product: " + GetDatabaseErrorMessage(ex);
+                Logger.Error("Failed to add product " + product.ProductCode, ex);
+                ErrorMessage = Localize("SaveProductFailed") + " " + GetDatabaseErrorMessage(ex);
                 return;
             }
 
             Products.Add(product);
+            Logger.Info($"Added product {product.ProductCode} (id {product.ProductId})");
             ApplyFilter();
             ClearProductForm();
         }
@@ -375,13 +402,15 @@ namespace Inventory_System.ViewModels
             }
             catch (Exception ex)
             {
-                ErrorMessage = "Could not update the product: " + GetDatabaseErrorMessage(ex);
+                Logger.Error("Failed to update  product " + updated.ProductId, ex);
+                ErrorMessage = Localize("UpdateProductFailed") + " " + GetDatabaseErrorMessage(ex);
                 return;
             }
 
             SelectedProduct.ProductCode = updated.ProductCode;
             SelectedProduct.ProductName = updated.ProductName;
             SelectedProduct.Status = updated.Status;
+            Logger.Info($"Updated product {updated.ProductId}");
             ErrorMessage = "";
             ApplyFilter();
         }
@@ -391,7 +420,7 @@ namespace Inventory_System.ViewModels
             {
                 return;
             }
-            string message = $"Delete product '{SelectedProduct.ProductCode}' and all its components?";
+            string message = string.Format(Localize("ConfirmDeleteProduct"), SelectedProduct.ProductCode);
             if (ConfirmAction != null && !ConfirmAction(message))
             {
                 return;
@@ -402,9 +431,11 @@ namespace Inventory_System.ViewModels
             }
             catch(Exception ex)
             {
-                ErrorMessage = "Could not delete the product: " + GetDatabaseErrorMessage(ex);
+                Logger.Error("Failed to delete product " + SelectedProduct.ProductId, ex);
+                ErrorMessage = Localize("DeleteProductFailed") + " " + GetDatabaseErrorMessage(ex);
                 return;
             }
+            Logger.Info($"Deleted product {SelectedProduct.ProductCode} (id {SelectedProduct.ProductId})");
             Products.Remove(SelectedProduct);
             ApplyFilter();
             ClearProductForm();
@@ -439,17 +470,17 @@ namespace Inventory_System.ViewModels
         {
             if(string.IsNullOrWhiteSpace(NewCode))
             {
-                return "Product Code is required";
+                return Localize("ProductCodeRequired");
             }
             if (string.IsNullOrWhiteSpace(NewName))
             {
-                return "Product Name is required";    
+                return Localize("ProductNameRequired");    
             }
             bool codeTaken = Products.Any(p => p != productBeingEdited &&
             p.ProductCode.Equals(NewCode.Trim(), StringComparison.OrdinalIgnoreCase));
             if (codeTaken)
             {
-                return $"Product Code '{NewCode.Trim()}' already exists.";
+                return string.Format(Localize("ProductCodeExists"), NewCode.Trim());
             }
             return null;
 
@@ -461,15 +492,15 @@ namespace Inventory_System.ViewModels
 
             if(string.IsNullOrWhiteSpace(NewComponentName))
             {
-                return "Component Name is required";
+                return Localize("ComponentNameRequired");
             }
             if(!int.TryParse(NewQuantity, out quantity)||quantity<=0)
             {
-                return "Quantity must be a whole number greater than 0.";
+                return Localize("QuantityInvalid");
             }
             if (!decimal.TryParse(NewUnitCost, out unitCost) || unitCost < 0)
             {
-                return "Unit Cost must be a valid number (0 or more).";
+                return Localize("UnitCostInvalid");
             }
             return null;
         }
@@ -506,15 +537,16 @@ namespace Inventory_System.ViewModels
             if (ex is SqlException sqlEx)
             {
                 if (sqlEx.Number == 2627 || sqlEx.Number == 2601)
-                    return "This product code already exists in the database.";
+                    return Localize("DbDuplicateCode");
 
                 if (sqlEx.Number == 547)
-                    return "The change breaks a database rule. The product may have been deleted by someone else.";
+                    return Localize("DbRuleBroken");
 
-                return "Cannot reach the database. Check that SQL Server is running.";
+                return Localize("DbUnreachable");
             }
 
-            return "Unexpected error: " + ex.Message;
+            return Localize("UnexpectedError") + " " + ex.Message;
         }
+        private static string Localize(string key) => LocalizedStrings.Instance[key];
     }
 }
