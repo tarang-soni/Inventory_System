@@ -482,6 +482,14 @@ namespace Inventory_System.ViewModels
             {
                 return string.Format(Localize("ProductCodeExists"), NewCode.Trim());
             }
+            if (NewCode.Length > 20)
+            {
+                return Localize("ProductCodeLengthError");
+            }
+            if (NewName.Length > 100)
+            {
+                return Localize("ProductNameLengthError");
+            }
             return null;
 
         }
@@ -501,6 +509,10 @@ namespace Inventory_System.ViewModels
             if (!decimal.TryParse(NewUnitCost, out unitCost) || unitCost < 0)
             {
                 return Localize("UnitCostInvalid");
+            }
+            if(NewComponentName.Length>100)
+            {
+                return Localize("ComponentNameError");
             }
             return null;
         }
